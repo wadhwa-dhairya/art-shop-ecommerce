@@ -308,6 +308,75 @@ app.put("/update-product/:id", (req, res) => {
   )
 
 })
+app.get("/orders", (req, res) => {
+
+  const sql = "SELECT * FROM orders"
+
+  connection.query(sql, (error, result) => {
+
+    if(error){
+
+      res.json({
+        message: "Orders Fetch Failed"
+      })
+
+    }
+
+    else{
+
+      res.json(result)
+
+    }
+
+  })
+
+})
+app.get("/dashboard", (req, res) => {
+
+  const dashboardData = {}
+
+  connection.query(
+
+    "SELECT COUNT(*) AS totalProducts FROM products",
+
+    (error, productResult) => {
+
+      dashboardData.products =
+        productResult[0].totalProducts
+
+      connection.query(
+
+        "SELECT COUNT(*) AS totalUsers FROM users",
+
+        (error, userResult) => {
+
+          dashboardData.users =
+            userResult[0].totalUsers
+
+          connection.query(
+
+            "SELECT COUNT(*) AS totalOrders FROM orders",
+
+            (error, orderResult) => {
+
+              dashboardData.orders =
+                orderResult[0].totalOrders
+
+              res.json(dashboardData)
+
+            }
+
+          )
+
+        }
+
+      )
+
+    }
+
+  )
+
+})
 
 app.listen(5000, () => {
 

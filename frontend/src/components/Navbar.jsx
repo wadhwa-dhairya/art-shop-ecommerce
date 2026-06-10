@@ -58,6 +58,16 @@ function Navbar({ cart, user, setUser }) {
     Add Product
   </Link>
 </li>
+<li>
+  <Link to="/orders">
+    Orders
+  </Link>
+</li>
+<li>
+  <Link to="/admin-dashboard">
+    Admin Dashboard
+  </Link>
+</li>
 
       </ul>
 

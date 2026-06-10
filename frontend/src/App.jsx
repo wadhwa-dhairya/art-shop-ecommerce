@@ -112,10 +112,15 @@ useEffect(() => {
 
 />
 
-        <Route path="/orders" element={<Orders />} />
+       <Route
+  path="/orders"
+  element={<Orders />}
+/>
 
-        <Route path="/admin" element={<AdminDashboard />} />
-
+<Route
+  path="/admin-dashboard"
+  element={<AdminDashboard />}
+/>
         <Route path="/add-product" element={<AddProduct />} />
         <Route
   path="/edit-product/:id"
